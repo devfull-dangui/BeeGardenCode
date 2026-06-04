@@ -1,0 +1,48 @@
+<div align="center">
+
+
+   🐝 Bee Garden Code
+
+   **Site educacional gamificado**
+
+
+# Bee Garden Code
+
+**Aprenda HTML, CSS e JavaScript escrevendo código real.**  
+A abelha reage ao que você digita — cada exercício, um visual diferente.
+
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+
+</div>
+
+---
+
+## Trilhas
+
+| | 🌱 Iniciante | ⚡ Intermediário | 🚀 Avançado | Total |
+|---|:---:|:---:|:---:|:---:|
+| 🌐 HTML | 20 | 20 | 20 | 60 |
+| 🎨 CSS | 20 | 20 | 20 | 60 |
+| ⚡ JS | 20 | 20 | 20 | 60 |
+| | | | **Total** | **180 níveis** |
+
+---
+
+## Tecnologias
+
+HTML5, CSS3, JavaScript puro, SVG animado.  
+Sem frameworks. Sem dependências. Sem build.
+
+---
+
+## 🔗 Link do Projeto
+
+Você pode acessar o site aqui: [CLIQUE AQUI PARA VER O SITE](https://devfull-dangui.github.io/dev_full_dangui/)
+
+---
+
+<div align="center">
+Feito com 🐝
+</div>

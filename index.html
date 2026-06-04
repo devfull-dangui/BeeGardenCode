@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bee Garden Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- === TELA DE BOAS-VINDAS === -->
+    <div class="screen screen--welcome" id="screen-welcome" aria-label="Tela inicial">
+      <div class="welcome__bg-pattern" aria-hidden="true"></div>
+      <div class="welcome__content">
+        <div class="welcome__bee" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="90" height="90" xmlns="http://www.w3.org/2000/svg">
+            <!-- asas -->
+            <ellipse cx="22" cy="28" rx="16" ry="9" fill="#cce8ff" opacity="0.82" transform="rotate(-20 22 28)"/>
+            <ellipse cx="58" cy="28" rx="16" ry="9" fill="#cce8ff" opacity="0.82" transform="rotate(20 58 28)"/>
+            <!-- corpo -->
+            <ellipse cx="40" cy="46" rx="18" ry="24" fill="#FFD700"/>
+            <!-- listras -->
+            <rect x="22" y="40" width="36" height="7" rx="3" fill="#1a1a1a" opacity="0.85"/>
+            <rect x="22" y="52" width="36" height="7" rx="3" fill="#1a1a1a" opacity="0.85"/>
+            <!-- cabeça -->
+            <circle cx="40" cy="24" r="12" fill="#FFD700"/>
+            <!-- olhos -->
+            <circle cx="35" cy="22" r="3" fill="#1a1a1a"/>
+            <circle cx="45" cy="22" r="3" fill="#1a1a1a"/>
+            <circle cx="36" cy="21" r="1" fill="#fff"/>
+            <circle cx="46" cy="21" r="1" fill="#fff"/>
+            <!-- antenas -->
+            <line x1="36" y1="13" x2="30" y2="5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="30" cy="5" r="2.5" fill="#FFD700" stroke="#1a1a1a" stroke-width="1"/>
+            <line x1="44" y1="13" x2="50" y2="5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="50" cy="5" r="2.5" fill="#FFD700" stroke="#1a1a1a" stroke-width="1"/>
+            <!-- brilho -->
+            <ellipse cx="34" cy="37" rx="5" ry="3" fill="#fff" opacity="0.18"/>
+          </svg>
+        </div>
+        <h1 class="welcome__title">Bee Garden Code</h1>
+        <p class="welcome__subtitle">Aprenda HTML, CSS e JavaScript guiando uma abelha pelo jardim encantado.</p>
+
+        <div class="welcome__trails" role="list" aria-label="Trilhas disponíveis">
+          <div class="trail-card trail-card--html" role="listitem">
+            <span class="trail-card__icon" aria-hidden="true">🌿</span>
+            <span class="trail-card__label">HTML</span>
+            <span class="trail-card__levels">60 níveis</span>
+          </div>
+          <div class="trail-card trail-card--css" role="listitem">
+            <span class="trail-card__icon" aria-hidden="true">🎨</span>
+            <span class="trail-card__label">CSS</span>
+            <span class="trail-card__levels">60 níveis</span>
+          </div>
+          <div class="trail-card trail-card--js" role="listitem">
+            <span class="trail-card__icon" aria-hidden="true">⚡</span>
+            <span class="trail-card__label">JS</span>
+            <span class="trail-card__levels">60 níveis</span>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" id="btn-start" type="button">
+          Começar Jornada
+        </button>
+
+        <p class="welcome__progress-hint" id="welcome-progress-hint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- === TELA DE SELEÇÃO DE TRILHA === -->
+    <div class="screen screen--select" id="screen-select" aria-label="Seleção de trilha" hidden>
+      <header class="select__header">
+        <h2 class="select__title">Escolha uma trilha</h2>
+        <p class="select__subtitle">Cada trilha possui 9 níveis em 3 dificuldades.</p>
+      </header>
+
+      <div class="select__grid" role="list" aria-label="Trilhas de aprendizado">
+
+        <article class="trail-option trail-option--html" role="listitem" data-trail="html" tabindex="0" aria-label="Trilha HTML">
+          <div class="trail-option__header">
+            <span class="trail-option__icon" aria-hidden="true">🌿</span>
+            <h3 class="trail-option__name">HTML</h3>
+          </div>
+          <p class="trail-option__desc">Estrutura e semântica da web.</p>
+          <div class="trail-option__progress" aria-label="Progresso HTML">
+            <div class="trail-option__bar">
+              <div class="trail-option__fill" id="html-progress-bar" style="width: 0%"></div>
+            </div>
+            <span class="trail-option__count" id="html-progress-text">0 / 60</span>
+          </div>
+          <div class="trail-option__badges" aria-label="Dificuldades">
+            <span class="badge badge--init">🌱 Iniciante</span>
+            <span class="badge badge--mid">🔥 Intermediário</span>
+            <span class="badge badge--adv">⚡ Avançado</span>
+          </div>
+        </article>
+
+        <article class="trail-option trail-option--css" role="listitem" data-trail="css" tabindex="0" aria-label="Trilha CSS">
+          <div class="trail-option__header">
+            <span class="trail-option__icon" aria-hidden="true">🎨</span>
+            <h3 class="trail-option__name">CSS</h3>
+          </div>
+          <p class="trail-option__desc">Estilização e layouts modernos.</p>
+          <div class="trail-option__progress" aria-label="Progresso CSS">
+            <div class="trail-option__bar">
+              <div class="trail-option__fill" id="css-progress-bar" style="width: 0%"></div>
+            </div>
+            <span class="trail-option__count" id="css-progress-text">0 / 60</span>
+          </div>
+          <div class="trail-option__badges" aria-label="Dificuldades">
+            <span class="badge badge--init">🌱 Iniciante</span>
+            <span class="badge badge--mid">🔥 Intermediário</span>
+            <span class="badge badge--adv">⚡ Avançado</span>
+          </div>
+        </article>
+
+        <article class="trail-option trail-option--js" role="listitem" data-trail="js" tabindex="0" aria-label="Trilha JavaScript">
+          <div class="trail-option__header">
+            <span class="trail-option__icon" aria-hidden="true">⚡</span>
+            <h3 class="trail-option__name">JavaScript</h3>
+          </div>
+          <p class="trail-option__desc">Interatividade e lógica web.</p>
+          <div class="trail-option__progress" aria-label="Progresso JS">
+            <div class="trail-option__bar">
+              <div class="trail-option__fill" id="js-progress-bar" style="width: 0%"></div>
+            </div>
+            <span class="trail-option__count" id="js-progress-text">0 / 60</span>
+          </div>
+          <div class="trail-option__badges" aria-label="Dificuldades">
+            <span class="badge badge--init">🌱 Iniciante</span>
+            <span class="badge badge--mid">🔥 Intermediário</span>
+            <span class="badge badge--adv">⚡ Avançado</span>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="btn btn--ghost" id="btn-back-welcome" type="button">← Voltar</button>
+    </div>
+
+    <!-- === TELA DO JOGO === -->
+    <div class="screen screen--game" id="screen-game" aria-label="Tela do jogo" hidden>
+
+      <header class="game__header">
+        <button class="btn btn--icon" id="btn-back-select" type="button" aria-label="Voltar para seleção">←</button>
+        <div class="game__meta">
+          <span class="game__trail-badge" id="game-trail-badge" aria-live="polite"></span>
+          <span class="game__level-counter" id="game-level-counter" aria-live="polite"></span>
+        </div>
+        <button class="btn btn--icon btn--hint" id="btn-hint" type="button" aria-label="Ver dica">💡</button>
+      </header>
+
+      <div class="game__body">
+
+        <!-- Painel esquerdo: instrução + editor -->
+        <section class="game__editor-panel" aria-label="Painel do editor">
+          <div class="game__instruction" id="game-instruction" role="status" aria-live="polite"></div>
+
+          <div class="editor__wrapper" role="group" aria-label="Editor de código">
+            <div class="editor__topbar">
+              <span class="editor__filename" id="editor-filename" aria-label="Arquivo atual"></span>
+              <button class="btn btn--run" id="btn-run" type="button">▶ Executar</button>
+            </div>
+            <div class="editor__area">
+              <div class="editor__lines" id="editor-lines" aria-hidden="true"></div>
+              <textarea
+                class="editor__textarea"
+                id="code-editor"
+                spellcheck="false"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="off"
+                aria-label="Editor de código"
+                aria-multiline="true"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="game__feedback" id="game-feedback" aria-live="assertive" aria-atomic="true" hidden></div>
+        </section>
+
+        <!-- Painel direito: cenário visual -->
+        <section class="game__scene-panel" aria-label="Cenário do jardim">
+          <div class="scene" id="game-scene" aria-label="Jardim com abelha e flor"></div>
+          <div class="scene__hint" id="scene-hint" aria-live="polite" hidden></div>
+        </section>
+
+      </div>
+
+      <div class="game__nav">
+        <button class="btn btn--ghost" id="btn-prev" type="button" aria-label="Nível anterior">← Anterior</button>
+        <div class="game__dots" id="game-dots" role="tablist" aria-label="Níveis"></div>
+        <button class="btn btn--ghost" id="btn-next" type="button" aria-label="Próximo nível">Próximo →</button>
+      </div>
+
+    </div>
+
+    <!-- === MODAL DE CONCLUSÃO DE TRILHA === -->
+    <div class="modal-overlay" id="modal-complete" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal">
+        <div class="modal__bee" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="22" cy="28" rx="16" ry="9" fill="#cce8ff" opacity="0.82" transform="rotate(-20 22 28)"/>
+            <ellipse cx="58" cy="28" rx="16" ry="9" fill="#cce8ff" opacity="0.82" transform="rotate(20 58 28)"/>
+            <ellipse cx="40" cy="46" rx="18" ry="24" fill="#FFD700"/>
+            <rect x="22" y="40" width="36" height="7" rx="3" fill="#1a1a1a" opacity="0.85"/>
+            <rect x="22" y="52" width="36" height="7" rx="3" fill="#1a1a1a" opacity="0.85"/>
+            <circle cx="40" cy="24" r="12" fill="#FFD700"/>
+            <circle cx="35" cy="22" r="3" fill="#1a1a1a"/>
+            <circle cx="45" cy="22" r="3" fill="#1a1a1a"/>
+            <circle cx="36" cy="21" r="1" fill="#fff"/>
+            <circle cx="46" cy="21" r="1" fill="#fff"/>
+            <line x1="36" y1="13" x2="30" y2="5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="30" cy="5" r="2.5" fill="#FFD700" stroke="#1a1a1a" stroke-width="1"/>
+            <line x1="44" y1="13" x2="50" y2="5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="50" cy="5" r="2.5" fill="#FFD700" stroke="#1a1a1a" stroke-width="1"/>
+            <ellipse cx="34" cy="37" rx="5" ry="3" fill="#fff" opacity="0.18"/>
+          </svg>
+        </div>
+        <h2 class="modal__title" id="modal-title">Trilha concluída!</h2>
+        <p class="modal__text" id="modal-text"></p>
+        <div class="modal__actions">
+          <button class="btn btn--primary" id="btn-modal-trails" type="button">Ver Trilhas</button>
+          <button class="btn btn--ghost" id="btn-modal-restart" type="button">Jogar novamente</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
