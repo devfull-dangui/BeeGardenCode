@@ -17,6 +17,8 @@ A abelha reage ao que você digita — cada exercício, um visual diferente.
 
 </div>
 
+![Preview do Bee Garden Code](docs/preview.png)
+
 ---
 
 ## Trilhas
@@ -39,7 +41,20 @@ Sem frameworks. Sem dependências. Sem build.
 
 ## 🔗 Link do Projeto
 
-Você pode acessar o site aqui: [CLIQUE AQUI PARA VER O SITE](https://github.com/devfull-dangui/BeeGardenCode.git)
+Você pode acessar o site aqui: [Repositório no GitHub](https://github.com/devfull-dangui/BeeGardenCode)
+
+## ▶️ Como rodar
+
+Sem build nem dependências: abra o `index.html` no navegador ou use `npx serve .`.
+
+## 🔐 Segurança e privacidade
+
+- O código digitado pelo aluno é apenas validado por expressões regulares: **não é executado** (sem `eval`).
+- O progresso fica só no `localStorage` do navegador. Nenhum dado pessoal é coletado ou enviado (LGPD).
+
+## 👩‍💻 Autoria
+
+Feito por **Deborah Dangui** · [Portfólio](https://devfull-dangui.com)
 
 ---
 
