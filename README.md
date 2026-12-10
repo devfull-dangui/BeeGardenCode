@@ -41,7 +41,7 @@ Sem frameworks. Sem dependências. Sem build.
 
 ## 🔗 Link do Projeto
 
-Você pode acessar o site aqui: [CLIQUE AQUI PARA VER O SITE](https://github.com/devfull-dangui/BeeGardenCode.git)
+Você pode acessar o site aqui: [CLIQUE AQUI PARA VER O SITE](https://devfull-dangui.github.io/BeeGardenCode/)
 
 ## ▶️ Como rodar
 
